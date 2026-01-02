@@ -10,8 +10,19 @@ import { useNavigation } from '@react-navigation/native';
 const { width, height } = Dimensions.get('window');
 
 export default function MovieDetailScreen({ route }) {
-    const { movie } = route.params;
+    const { movie } = route.params || {};
     const navigation = useNavigation();
+
+    if (!movie) {
+        return (
+            <View style={[styles.container, { justifyContent: 'center', alignItems: 'center' }]}>
+                <Text style={{ color: COLORS.white }}>Error: Movie details not found.</Text>
+                <TouchableOpacity onPress={() => navigation.goBack()} style={{ marginTop: 20, padding: 10, backgroundColor: COLORS.primary, borderRadius: 10 }}>
+                    <Text style={{ color: 'white' }}>Go Back</Text>
+                </TouchableOpacity>
+            </View>
+        );
+    }
 
     return (
         <View style={styles.container}>
