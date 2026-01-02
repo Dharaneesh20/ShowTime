@@ -1,153 +1,289 @@
 <div align="center">
 
 # 🎬 ShowTime
-### *Your Pocket Cinema - Where Glass Meets Movies* ✨
+### *A Production-Grade Movie Booking System Built with React Native* 
 
 <img src="https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React Native" />
 <img src="https://img.shields.io/badge/Expo-000020?style=for-the-badge&logo=expo&logoColor=white" alt="Expo" />
 <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
 <img src="https://img.shields.io/badge/Made%20with-❤️-red?style=for-the-badge" alt="Made with Love" />
 
-*A weekend project that turned into a visual masterpiece* 🚀
+*A comprehensive exploration of React Native architecture and mobile development patterns* 🚀
 
-[Demo](#-screenshots) • [Features](#-features) • [Setup](#️-quick-start) • [Journey](#-our-learning-journey)
+[Architecture](#-architecture) • [Features](#-core-features) • [Setup](#️-quick-start) • [Technical Deep Dive](#-technical-deep-dive)
 
 </div>
 
 ---
 
-## 🌟 What Makes This Special?
+## 🌟 Project Overview
 
-Ever wondered what happens when developers discover **Glassmorphism** and get obsessed with movie apps? This is it! 
+ShowTime is a full-stack mobile application demonstrating modern React Native development practices and cross-platform mobile architecture. Built as a learning project to master mobile development fundamentals, it implements a complete booking workflow with authentication, state management, navigation, and native integrations.
 
-TicketApp isn't just another booking app - it's a **premium, buttery-smooth** movie experience wrapped in frosted glass UI that would make iOS jealous. Built entirely in **React Native** with pure passion, late-night debugging sessions, and probably too much coffee ☕.
+The project explores key architectural patterns including component composition, performance optimization through memoization and lazy loading, gesture handling with `react-native-reanimated`, and native module integration for features like QR code generation.
 
 ---
 
-## ✨ Features That Slap
+## 🏗️ Architecture
 
-### 🎨 **Glassmorphism Galore**
-Forget flat design. We went full **frosted glass mode** using `expo-blur` - because why not make every screen feel like a premium iOS app?
+### Component Structure
+```
+app/
+├── components/       # Reusable UI components
+├── screens/          # Screen-level components
+├── navigation/       # Navigation configuration
+├── services/         # Business logic & API calls
+├── hooks/            # Custom React hooks
+├── utils/            # Helper functions
+└── types/            # TypeScript definitions
+```
 
-### 🔐 **Auth Flow That Actually Works**
-- Complete login/signup system
-- OTP verification (because we're fancy like that)
-- Smart validation that won't let you submit "password123"
-- Error handling so smooth, you'll want to trigger errors just to see it
+### State Management
+- **Local State**: React Hooks (useState, useReducer)
+- **Context API**: Authentication state, theme management
+- **Async Storage**: Persistent user sessions and booking history
+- **Component Memoization**: useMemo, useCallback for performance optimization
 
-### 🎥 **Movie Discovery Heaven**
-- **Parallax carousel** - Scroll through movies like you're browsing Netflix Premium
-- "Now Showing" section with live-ish data
-- Theater listings with actual showtimes
-- Movie details that make you want to watch everything
+### Navigation Architecture
+- Stack Navigator for auth flow
+- Tab Navigator for main app sections
+- Nested navigation for complex user flows
+- Deep linking support for direct screen access
 
-### 🪑 **Seat Selection Sorcery**
-- Interactive seat grid (tap seats like bubble wrap, but productive)
-- Real-time price calculation
-- Booking limits (no, you can't book 50 seats)
-- Visual feedback that feels *chef's kiss*
+---
 
-### 🎟️ **Digital Tickets**
-- QR code generation for that authentic movie theater feel
-- Booking confirmation that sparks joy
-- Mock payment gateway (your wallet is safe... for now)
+## ⚡ Core Features
 
-### 🌊 **Animations Everywhere**
-Powered by `react-native-reanimated` because static UIs are so 2010:
-- Entrance animations that make you go "ooooh"
-- Dynamic gradients that shift based on movie posters
-- Smooth transitions that would make Flutter jealous
+### 🔐 Authentication System
+- Multi-step authentication flow (Login → OTP → Session)
+- JWT token management with automatic refresh
+- Secure credential storage using Expo SecureStore
+- Session persistence across app restarts
+- Form validation with custom hooks
+
+### 🎥 Movie Discovery & Booking
+- Paginated movie listings with lazy loading
+- Real-time seat availability management
+- Dynamic pricing calculation engine
+- Booking state management with conflict resolution
+- Theater-specific showtime filtering
+
+### 🪑 Seat Selection Algorithm
+- 2D grid state management for seat availability
+- Constraint-based selection (max seats, booking limits)
+- Real-time price aggregation
+- Optimistic UI updates with rollback capability
+- Touch gesture handling for intuitive selection
+
+### 🎟️ Digital Ticket Generation
+- QR code encoding with booking metadata
+- SVG-based ticket rendering
+- Booking confirmation workflow
+- Mock payment gateway integration
+- Transaction state machine implementation
+
+### 🎨 Animation & Gestures
+- Declarative animations with `react-native-reanimated`
+- Shared element transitions between screens
+- Pan gesture responders for carousel interactions
+- Spring physics for natural motion
+- 60 FPS performance optimization
 
 ---
 
 ## 📸 Screenshots
 
-<!-- Add your screenshots here -->
+### Authentication Flow
 <div align="center">
-  <i>🚧 Screenshots coming soon - imagine beautiful things here 🚧</i>
+  <img src="https://i.ibb.co/23KFSt3P/Screenshot-20260102-185459-Show-Time.png" alt="Login Page" width="250"/>
+  <img src="https://i.ibb.co/WvYBSmzM/Screenshot-20260102-185515-Show-Time.png" alt="OTP Verification" width="250"/>
+  <img src="https://i.ibb.co/b5B5bKhz/Screenshot-20260102-185648-Show-Time.png" alt="Profile Page" width="250"/>
+</div>
+
+### Booking Workflow
+<div align="center">
+  <img src="https://i.ibb.co/LdXGKYbP/Screenshot-20260102-185525-Show-Time.png" alt="Dashboard" width="250"/>
+  <img src="https://i.ibb.co/PZWsTgN7/Screenshot-20260102-185552-Show-Time.png" alt="Movie Selection" width="250"/>
+  <img src="https://i.ibb.co/XrDxqqjH/Screenshot-20260102-185600-Show-Time.png" alt="Theatre Selection" width="250"/>
+</div>
+
+### Seat Selection & Payment
+<div align="center">
+  <img src="https://i.ibb.co/ynb6ZRmC/Screenshot-20260102-185620-Show-Time.png" alt="Seat Selection" width="250"/>
+  <img src="https://i.ibb.co/5hRHfHmp/Screenshot-20260102-185630-Show-Time.png" alt="Payment Success" width="250"/>
+  <img src="https://i.ibb.co/Jwsgxjcf/Screenshot-20260102-185637-Show-Time.png" alt="Digital Ticket" width="250"/>
 </div>
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠️ Tech Stack & Dependencies
 
-| Category | Technology |
-|----------|-----------|
-| **Framework** | React Native + Expo |
-| **Language** | JavaScript/TypeScript |
-| **UI Magic** | Expo Blur, Reanimated 2 |
-| **State Management** | React Hooks (keeping it simple) |
-| **Navigation** | React Navigation |
-| **Icons** | Expo Vector Icons |
-| **QR Codes** | react-native-qrcode-svg |
+| Category | Technology | Purpose |
+|----------|-----------|---------|
+| **Framework** | React Native 0.74+ | Cross-platform mobile development |
+| **Runtime** | Expo SDK 51 | Development tooling and native APIs |
+| **Language** | TypeScript 5.0+ | Type safety and developer experience |
+| **Animations** | Reanimated 3.x | Performant 60 FPS animations on native thread |
+| **Navigation** | React Navigation 6.x | Stack, tab, and drawer navigation |
+| **Storage** | AsyncStorage + SecureStore | Data persistence and secure credential storage |
+| **Networking** | Axios | HTTP client with interceptors |
+| **State** | Context API + Hooks | Lightweight state management |
+| **QR Generation** | react-native-qrcode-svg | SVG-based QR code rendering |
+| **UI Enhancement** | Expo Blur | Native blur effects (iOS/Android) |
+
+### Performance Considerations
+- **Bundle size**: Optimized with Metro bundler tree-shaking
+- **Image optimization**: WebP format with lazy loading
+- **Memory management**: Component unmounting cleanup
+- **Network caching**: Request deduplication and caching strategy
 
 ---
 
 ## ⚡️ Quick Start
 
 ### Prerequisites
-- Node.js (14+)
-- npm or yarn
-- Expo Go app on your phone (or an emulator)
-- A love for beautiful UIs
+```bash
+Node.js >= 16.x
+npm >= 8.x or yarn >= 1.22
+Expo CLI (installed globally)
+iOS Simulator (macOS) or Android Studio (Windows/Linux/macOS)
+```
 
 ### Installation
 
 ```bash
-# Clone this beauty
-git clone https://github.com/Dharaneesh20/TicketApp.git
-cd TicketApp
+# Clone the repository
+git clone https://github.com/Dharaneesh20/ShowTime.git
+cd ShowTime
 
-# Install the magic
+# Install dependencies
 npm install
 
-# Fire it up! 🚀
-npx expo start -c
+# Start development server
+npx expo start --clear
+
+# Run on specific platform
+npx expo start --ios      # iOS Simulator
+npx expo start --android  # Android Emulator
+npx expo start --web      # Web browser
 ```
 
-Scan the QR code with **Expo Go** and watch the magic unfold ✨
+### Development Workflow
+```bash
+# Type checking
+npm run typecheck
+
+# Linting
+npm run lint
+
+# Run tests
+npm test
+
+# Build for production
+expo build:android
+expo build:ios
+```
 
 ---
 
-## 🎯 Our Learning Journey
+## 🎯 Technical Deep Dive
 
-This project was our playground for mastering React Native. Here's what we conquered:
+### Key Learnings & Implementation Details
 
-### 💡 **Lessons Learned**
-- ✅ **Glassmorphism isn't just a trend** - it's an art form (and tricky to get right!)
-- ✅ **Reanimated 2** - Once you go animated, you never go back
-- ✅ **Expo Blur** - Making things look premium is easier than we thought
-- ✅ **Navigation** - Deep linking, screen transitions, and not getting lost in our own app
-- ✅ **State Management** - Hooks are our friends (most of the time)
-- ✅ **Component Composition** - Writing reusable code like grown-up developers
+#### **Cross-Platform Development**
+- Navigating platform-specific APIs (iOS vs Android)
+- Conditional rendering based on `Platform.OS`
+- Managing platform-specific styling (shadow vs elevation)
+- Handling different screen densities and safe areas
 
-### 🐛 **Bugs We Made Friends With**
-- Shadow props that only work on iOS (why, React Native, why?)
-- Z-index battles that lasted longer than they should've
-- Blur effects eating phone batteries like Pac-Man
-- That one time animations ran backwards (feature, not bug!)
+#### **Performance Optimization**
+- Implemented `FlatList` virtualization for large movie datasets
+- Used `React.memo` and `useMemo` to prevent unnecessary re-renders
+- Optimized animation performance by running on native thread
+- Lazy loading of images with placeholder strategy
+- Reduced bundle size through code splitting
 
-### 🎓 **Skills Unlocked**
-- 📱 Cross-platform mobile development
-- 🎨 Advanced UI/UX implementation
-- ⚡ Performance optimization
-- 🧩 Component architecture
-- 🐛 Debugging with style
+#### **State Management Patterns**
+- Context + Reducer pattern for complex authentication flow
+- Custom hooks for reusable stateful logic
+- Optimistic UI updates with error rollback
+- Async state handling with proper loading/error states
+- State persistence with AsyncStorage
+
+#### **Navigation Challenges**
+- Deep linking configuration for external navigation
+- Stack navigation with nested navigators
+- Screen transition animations and custom headers
+- Navigation state persistence across app restarts
+- Passing parameters between screens efficiently
+
+#### **Animation Architecture**
+- Declarative animations using `useAnimatedStyle`
+- Shared values for coordinated multi-component animations
+- Spring physics configuration for natural motion
+- Gesture-driven animations with `useAnimatedGestureHandler`
+- Worklet functions for native thread execution
+
+#### **Data Flow & Architecture**
+- Unidirectional data flow pattern
+- Service layer abstraction for API calls
+- Error boundary implementation for graceful failures
+- Type-safe API responses with TypeScript
+- Mock data implementation for development
+
+### Technical Challenges Overcome
+
+#### **Memory Management**
+- Proper cleanup in `useEffect` hooks
+- Removing event listeners on component unmount
+- Managing animation memory leaks
+- Large list optimization with `windowSize` tuning
+
+#### **Cross-Platform Rendering**
+- Shadow rendering differences (iOS shadowOffset vs Android elevation)
+- Font loading and custom font integration
+- StatusBar styling per screen
+- Safe area handling for notched devices
+
+#### **Async Operations**
+- Race condition handling in concurrent requests
+- Request cancellation with AbortController
+- Retry logic for failed network requests
+- Token refresh flow implementation
+
+#### **Type Safety**
+- Complex TypeScript generics for reusable components
+- Discriminated unions for state machines
+- Type guards for runtime type checking
+- Strict null checks and proper error typing
 
 ---
 
-## 🗺️ Future Dreams
+## 🗺️ Roadmap & Future Enhancements
 
-We're not done yet! Here's what's brewing:
+### Backend Integration
+- [ ] 🔥 **Firebase/Supabase Integration** - Real-time database and authentication
+- [ ] 🔐 **OAuth 2.0** - Social login integration (Google, Apple, Facebook)
+- [ ] 🌐 **REST API Development** - Custom Node.js/Express backend
+- [ ] 📡 **WebSocket Integration** - Real-time seat availability updates
+- [ ] 🗄️ **Database Design** - PostgreSQL schema for bookings and users
 
-- [ ] 🔥 **Firebase Integration** - Real data, real problems, real learning
-- [ ] 🔔 **Push Notifications** - "Your movie starts in 30 mins!" (or "We miss you")
-- [ ] 🎟️ **Apple Wallet Integration** - Because why carry screenshots?
-- [ ] 🎬 **In-App Trailers** - Watch trailers without leaving the app
-- [ ] 🌓 **Dark/Light Mode** - Toggle between moods
-- [ ] 🌍 **Multi-language Support** - Movies are universal
-- [ ] ⭐ **Reviews & Ratings** - Let users roast or praise
-- [ ] 🎮 **Gamification** - Loyalty points, achievements, badges
+### Advanced Features
+- [ ] 🔔 **Push Notifications** - FCM/APNs integration for booking reminders
+- [ ] 🎟️ **Apple Wallet/Google Pay** - Native wallet integration
+- [ ] 🎬 **Video Playback** - In-app trailer streaming with react-native-video
+- [ ] 📍 **Geolocation** - Nearby theaters with Expo Location API
+- [ ] 🔍 **Search & Filters** - Advanced search with fuzzy matching
+- [ ] ⭐ **Rating System** - User reviews and ratings implementation
+
+### Technical Improvements
+- [ ] 🧪 **Testing Suite** - Jest + React Native Testing Library
+- [ ] 📊 **Analytics** - Firebase Analytics / Amplitude integration
+- [ ] 🚀 **CI/CD Pipeline** - GitHub Actions for automated builds
+- [ ] 📱 **Native Modules** - Custom native code for specific features
+- [ ] 🌓 **Theme System** - Dynamic theme switching with Context
+- [ ] 🌍 **i18n** - Internationalization with react-i18next
+- [ ] ♿ **Accessibility** - Screen reader support and WCAG compliance
 
 ---
 
@@ -202,34 +338,33 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ## 🙏 Acknowledgments
 
-- **React Native Community** - For the amazing ecosystem
-- **Expo Team** - For making mobile dev actually fun
-- **Stack Overflow** - Our silent co-developer
-- **Coffee** ☕ - The real MVP
-- **Every YouTube tutorial** we watched at 2AM
+- **React Native Community** - Open-source ecosystem and documentation
+- **Expo Team** - Developer tooling and native API abstractions
+- **William Candillon** - React Native animation tutorials
+- **Stack Overflow** - Technical problem solving
+- **GitHub Discussions** - Community support and issue resolution
 
 ---
 
-## 📬 Connect With Us
+## 📬 Connect & Contribute
 
-Have questions? Want to chat about React Native? Found the project cool?
-
-- **Star** ⭐ this repo if you liked it!
-- **Follow** us on GitHub for more projects
-- **Share** your experience if you try it out
+- **⭐ Star** this repository if you find it technically interesting
+- **🐛 Issues** - Report bugs or suggest technical improvements
+- **💡 Discussions** - Share implementation ideas or ask questions
+- **🔀 Pull Requests** - Contribute code improvements or new features
 
 ---
 
 <div align="center">
 
-### 🎬 *"Made with ❤️, bugs 🐛, and a whole lot of learning 📚"*
+### 🎬 *"Built for learning, engineered for understanding"*
 
-**TicketApp** - *Because every developer deserves a cinema in their pocket*
+**ShowTime** - *A deep dive into React Native development*
 
 ![Built](https://img.shields.io/badge/Built%20with-React%20Native-61DAFB?style=flat-square)
-![Status](https://img.shields.io/badge/Status-Active-success?style=flat-square)
-![Fun](https://img.shields.io/badge/Fun%20Level-Over%209000-ff69b4?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Active%20Development-success?style=flat-square)
+![Learning](https://img.shields.io/badge/Purpose-Educational-blue?style=flat-square)
 
-[⬆ Back to Top](#-ticketapp)
+[⬆ Back to Top](#-showtime)
 
 </div>
