@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, ScrollView, FlatList, TouchableOpacity, SafeAreaView, Dimensions } from 'react-native';
 import { ScreenWrapper } from '../components/ScreenWrapper';
 import { GlassView } from '../components/GlassView';
 import { MovieCard } from '../components/MovieCard';
 import { TheaterCard } from '../components/TheaterCard';
 import { COLORS } from '../constants/theme';
-import { MOVIES, THEATERS } from '../constants/data';
+// import { MOVIES, THEATERS } from '../constants/data'; // Deprecated
 import { useStore } from '../store';
 import { useNavigation } from '@react-navigation/native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
@@ -14,8 +14,13 @@ const { width } = Dimensions.get('window');
 
 export default function HomeScreen() {
     const navigation = useNavigation();
-    const { location, setLocation, user } = useStore();
+    const { location, setLocation, user, movies, theaters, loadMovies, loadTheaters } = useStore();
     const [activeTab, setActiveTab] = useState('Movies'); // Movies | Theaters
+
+    useEffect(() => {
+        loadMovies();
+        loadTheaters();
+    }, []);
 
     const handleMoviePress = (movie) => {
         navigation.navigate('MovieDetail', { movie });
@@ -55,11 +60,11 @@ export default function HomeScreen() {
                             <TouchableOpacity><Text style={styles.seeAll}>See All</Text></TouchableOpacity>
                         </View>
                         <FlatList
-                            data={MOVIES}
+                            data={movies}
                             horizontal
                             showsHorizontalScrollIndicator={false}
                             contentContainerStyle={{ paddingHorizontal: 20 }}
-                            keyExtractor={(item) => item.id}
+                            keyExtractor={(item) => item._id || item.id}
                             renderItem={({ item }) => <MovieCard movie={item} onPress={() => handleMoviePress(item)} />}
                         />
                     </Animated.View>
@@ -71,8 +76,8 @@ export default function HomeScreen() {
                             <TouchableOpacity><Text style={styles.seeAll}>See All</Text></TouchableOpacity>
                         </View>
                         <View style={{ paddingHorizontal: 20 }}>
-                            {THEATERS.map((theater) => (
-                                <TheaterCard key={theater.id} theater={theater} onPress={() => navigation.navigate('TheaterDetail', { theater })} />
+                            {theaters.map((theater) => (
+                                <TheaterCard key={theater._id || theater.id} theater={theater} onPress={() => navigation.navigate('TheaterDetail', { theater })} />
                             ))}
                         </View>
                     </Animated.View>

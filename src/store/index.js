@@ -11,6 +11,20 @@ export const useStore = create((set) => ({
     location: 'Bangalore',
     setLocation: (loc) => set({ location: loc }),
 
+    // Data State
+    movies: [],
+    theaters: [],
+    loadMovies: async () => {
+        const { fetchMovies } = require('../api');
+        const data = await fetchMovies();
+        set({ movies: data });
+    },
+    loadTheaters: async () => {
+        const { fetchTheaters } = require('../api');
+        const data = await fetchTheaters();
+        set({ theaters: data });
+    },
+
     // Booking State
     selectedMovie: null,
     selectedTheater: null,

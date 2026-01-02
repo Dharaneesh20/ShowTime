@@ -5,6 +5,8 @@ import { GlassView } from '../components/GlassView';
 import { COLORS } from '../constants/theme';
 import { useNavigation } from '@react-navigation/native';
 import Animated, { ZoomIn, FadeIn } from 'react-native-reanimated';
+import { createBooking } from '../api';
+import { useStore } from '../store';
 
 export default function PaymentScreen({ route }) {
     const { movie, theater, date, time, selectedSeats, totalAmount } = route.params;
@@ -12,16 +14,37 @@ export default function PaymentScreen({ route }) {
     const [loading, setLoading] = useState(true);
     const [success, setSuccess] = useState(false);
 
-    useEffect(() => {
-        // Mock Payment Gateway Delay
-        const timer = setTimeout(() => {
-            setLoading(false);
-            setSuccess(true);
-            // Ensure "Ticket" received message
-            Alert.alert('Payment Successful', 'Your booking is confirmed! Ticket has been emailed to you and is available here.');
-        }, 3000);
+    const { user } = useStore();
 
-        return () => clearTimeout(timer);
+    useEffect(() => {
+        const processBooking = async () => {
+            // Mock Payment Gateway Delay
+            await new Promise(resolve => setTimeout(resolve, 2000));
+
+            // Create Booking in Backend
+            const bookingData = {
+                userEmail: user?.email || 'guest@example.com',
+                movieId: movie._id || movie.id,
+                theaterId: theater._id || theater.id,
+                seats: selectedSeats,
+                totalAmount: totalAmount,
+                status: 'Confirmed'
+            };
+
+            const result = await createBooking(bookingData);
+
+            if (result) {
+                setLoading(false);
+                setSuccess(true);
+                Alert.alert('Payment Successful', 'Your booking is confirmed!');
+            } else {
+                setLoading(false);
+                Alert.alert('Booking Failed', 'Could not connect to server.');
+                navigation.goBack();
+            }
+        };
+
+        processBooking();
     }, []);
 
     if (loading) {

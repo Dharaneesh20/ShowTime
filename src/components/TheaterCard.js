@@ -10,9 +10,9 @@ export const TheaterCard = ({ theater, onPress }) => {
                 <View style={{ padding: 16, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
                     <View>
                         <Text style={styles.name}>{theater.name}</Text>
-                        <Text style={styles.location}>{theater.location} • {theater.distance}</Text>
+                        <Text style={styles.location}>{theater.location} • {theater.distance || '2.5 km'}</Text>
                         <View style={styles.tags}>
-                            {theater.facilities.map((fac, index) => (
+                            {(theater.amenities || theater.facilities || []).map((fac, index) => (
                                 <View key={index} style={styles.tag}>
                                     <Text style={styles.tagText}>{fac}</Text>
                                 </View>
