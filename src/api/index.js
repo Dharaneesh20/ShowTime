@@ -37,3 +37,14 @@ export const createBooking = async (bookingData) => {
         return null;
     }
 };
+
+export const fetchMyBookings = async (email) => {
+    try {
+        const response = await fetch(`${API_BASE_URL}/bookings?userEmail=${email}`);
+        if (!response.ok) throw new Error('Network response was not ok');
+        return await response.json();
+    } catch (error) {
+        console.error('Fetch My Bookings Error:', error);
+        return [];
+    }
+};
