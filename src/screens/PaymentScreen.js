@@ -7,12 +7,14 @@ import { useNavigation } from '@react-navigation/native';
 import Animated, { ZoomIn, FadeIn } from 'react-native-reanimated';
 import { createBooking } from '../api';
 import { useStore } from '../store';
+import QRCode from 'react-native-qrcode-svg';
 
 export default function PaymentScreen({ route }) {
     const { movie, theater, date, time, selectedSeats, totalAmount } = route.params;
     const navigation = useNavigation();
     const [loading, setLoading] = useState(true);
     const [success, setSuccess] = useState(false);
+    const [bookingId, setBookingId] = useState(null); // Valid MongoDB ID
 
     const { user } = useStore();
 
@@ -33,7 +35,8 @@ export default function PaymentScreen({ route }) {
 
             const result = await createBooking(bookingData);
 
-            if (result) {
+            if (result && result._id) {
+                setBookingId(result._id); // Save the real ID
                 setLoading(false);
                 setSuccess(true);
                 Alert.alert('Payment Successful', 'Your booking is confirmed!');
@@ -88,9 +91,19 @@ export default function PaymentScreen({ route }) {
                             <View style={styles.divider} />
 
                             <View style={{ alignItems: 'center', marginTop: 10 }}>
-                                {/* Mock QR Code */}
-                                <View style={styles.qrCode} />
+                                {/* QR Code mapped to Booking ID */}
+                                <View style={styles.qrCode}>
+                                    {bookingId && (
+                                        <QRCode
+                                            value={bookingId}
+                                            size={90}
+                                            backgroundColor="white"
+                                            color="black"
+                                        />
+                                    )}
+                                </View>
                                 <Text style={{ color: COLORS.grey, fontSize: 10, marginTop: 5 }}>SCAN AT ENTRANCE</Text>
+                                <Text style={{ color: COLORS.grey, fontSize: 8 }}>ID: {bookingId}</Text>
                             </View>
                         </View>
                     </GlassView>
@@ -177,6 +190,8 @@ const styles = StyleSheet.create({
         height: 100,
         backgroundColor: 'white',
         borderRadius: 10,
+        justifyContent: 'center',
+        alignItems: 'center',
     },
     homeBtn: {
         marginTop: 40,
