@@ -3,7 +3,7 @@ import { View, Text, StyleSheet, FlatList, TouchableOpacity, Image } from 'react
 import { ScreenWrapper } from '../components/ScreenWrapper';
 import { GlassView } from '../components/GlassView';
 import { COLORS } from '../constants/theme';
-import { MOVIES } from '../constants/data';
+// import { MOVIES } from '../constants/data'; // Deprecated
 import { useNavigation } from '@react-navigation/native';
 import Animated, { FadeInUp } from 'react-native-reanimated';
 
@@ -39,9 +39,14 @@ export default function TheaterDetailScreen({ route }) {
             </View>
 
             <FlatList
-                data={MOVIES}
-                keyExtractor={(item) => item.id}
+                data={theater.movies || []}
+                keyExtractor={(item) => item._id || item.id}
                 contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 40 }}
+                ListEmptyComponent={
+                    <Text style={{ color: COLORS.grey, textAlign: 'center', marginTop: 20 }}>
+                        No movies scheduled currently.
+                    </Text>
+                }
                 renderItem={({ item, index }) => (
                     <Animated.View entering={FadeInUp.delay(index * 100).duration(400)}>
                         <TouchableOpacity onPress={() => handleMoviePress(item)} activeOpacity={0.8} style={styles.movieRow}>

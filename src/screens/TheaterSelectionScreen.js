@@ -3,15 +3,18 @@ import { View, Text, StyleSheet, FlatList, TouchableOpacity } from 'react-native
 import { ScreenWrapper } from '../components/ScreenWrapper';
 import { TheaterCard } from '../components/TheaterCard';
 import { COLORS } from '../constants/theme';
-import { THEATERS } from '../constants/data';
+// import { THEATERS } from '../constants/data'; // Deprecated
+import { useStore } from '../store';
 import { useNavigation } from '@react-navigation/native';
 import Animated, { FadeInUp } from 'react-native-reanimated';
 
 const DATES = ['Today', 'Tomorrow', 'Fri, 5 Jan', 'Sat, 6 Jan'];
+const DEFAULT_TIMINGS = ['10:00 AM', '1:30 PM', '4:45 PM', '7:00 PM', '10:30 PM'];
 
 export default function TheaterSelectionScreen({ route }) {
     const { movie } = route.params;
     const navigation = useNavigation();
+    const { theaters } = useStore();
     const [selectedDate, setSelectedDate] = useState(0);
 
     const handleTheaterPress = (theater) => {
@@ -53,15 +56,15 @@ export default function TheaterSelectionScreen({ route }) {
             </View>
 
             <FlatList
-                data={THEATERS}
-                keyExtractor={(item) => item.id}
+                data={theaters}
+                keyExtractor={(item) => item._id || item.id}
                 contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 40 }}
                 renderItem={({ item, index }) => (
                     <Animated.View entering={FadeInUp.delay(index * 100).duration(400)}>
                         <TheaterCard theater={item} onPress={() => handleTheaterPress(item)} />
-                        {/* Show Timings if needed here, but for now standard unified click */}
+
                         <View style={styles.timings}>
-                            {['10:00 AM', '1:30 PM', '4:45 PM', '7:00 PM', '10:30 PM'].map((time, i) => (
+                            {(item.showtimes && item.showtimes.length > 0 ? item.showtimes : DEFAULT_TIMINGS).map((time, i) => (
                                 <TouchableOpacity key={i} onPress={() => navigation.navigate('SeatSelection', { movie, theater: item, date: DATES[selectedDate], time })} style={styles.timeTag}>
                                     <Text style={styles.timeText}>{time}</Text>
                                 </TouchableOpacity>
