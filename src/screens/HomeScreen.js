@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, ScrollView, FlatList, TouchableOpacity, SafeAreaView, Dimensions } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, FlatList, TouchableOpacity, SafeAreaView, Dimensions, TextInput } from 'react-native';
 import { ScreenWrapper } from '../components/ScreenWrapper';
 import { GlassView } from '../components/GlassView';
 import { MovieCard } from '../components/MovieCard';
@@ -15,7 +15,9 @@ const { width } = Dimensions.get('window');
 export default function HomeScreen() {
     const navigation = useNavigation();
     const { location, setLocation, user, movies, theaters, loadMovies, loadTheaters } = useStore();
-    const [activeTab, setActiveTab] = useState('Movies'); // Movies | Theaters
+    const [searchQuery, setSearchQuery] = useState('');
+    const [locations, setLocations] = useState(['Bangalore']);
+    const [showLocationModal, setShowLocationModal] = useState(false);
 
     useEffect(() => {
         loadMovies();
@@ -30,17 +32,39 @@ export default function HomeScreen() {
         return () => clearInterval(interval);
     }, []);
 
+    // Extract unique locations from theaters
+    useEffect(() => {
+        if (theaters.length > 0) {
+            const uniqueLocations = [...new Set(theaters.map(t => t.location).filter(Boolean))];
+            if (uniqueLocations.length > 0) setLocations(uniqueLocations);
+        }
+    }, [theaters]);
+
     const handleMoviePress = (movie) => {
         navigation.navigate('MovieDetail', { movie });
     };
+
+    // Filter Logic
+    const filteredMovies = movies.filter(m => m.title.toLowerCase().includes(searchQuery.toLowerCase()));
+    const filteredTheaters = theaters.filter(t => t.name.toLowerCase().includes(searchQuery.toLowerCase()));
 
     const renderHeader = () => (
         <View style={styles.header}>
             <View>
                 <Text style={styles.greeting}>Hello, {user?.email?.split('@')[0] || 'Guest'} 👋</Text>
-                <TouchableOpacity style={styles.locationBtn}>
+                <TouchableOpacity style={styles.locationBtn} onPress={() => setShowLocationModal(!showLocationModal)}>
                     <Text style={styles.locationText}>📍 {location} ▼</Text>
                 </TouchableOpacity>
+                {/* Simple Location Dropdown */}
+                {showLocationModal && (
+                    <View style={styles.locationDropdown}>
+                        {locations.map((loc, index) => (
+                            <TouchableOpacity key={index} onPress={() => { setLocation(loc); setShowLocationModal(false); }} style={{ padding: 10 }}>
+                                <Text style={{ color: COLORS.white }}>{loc}</Text>
+                            </TouchableOpacity>
+                        ))}
+                    </View>
+                )}
             </View>
             <TouchableOpacity style={styles.profileBtn} onPress={() => navigation.navigate('Profile')}>
                 <GlassView style={styles.profileIcon} intensity={50}>
@@ -58,7 +82,13 @@ export default function HomeScreen() {
 
                     {/* Search Bar */}
                     <GlassView style={styles.searchBar} intensity={30}>
-                        <Text style={styles.searchText}>🔍 Search movies, theaters...</Text>
+                        <TextInput
+                            placeholder="🔍 Search movies, theaters..."
+                            placeholderTextColor={COLORS.grey}
+                            style={styles.searchText}
+                            value={searchQuery}
+                            onChangeText={setSearchQuery}
+                        />
                     </GlassView>
 
                     {/* Now Showing Section */}
@@ -68,11 +98,12 @@ export default function HomeScreen() {
                             <TouchableOpacity><Text style={styles.seeAll}>See All</Text></TouchableOpacity>
                         </View>
                         <FlatList
-                            data={movies}
+                            data={filteredMovies}
                             horizontal
                             showsHorizontalScrollIndicator={false}
                             contentContainerStyle={{ paddingHorizontal: 20 }}
                             keyExtractor={(item) => item._id || item.id}
+                            ListEmptyComponent={<Text style={{ color: COLORS.grey, marginLeft: 20 }}>No movies match your search.</Text>}
                             renderItem={({ item }) => <MovieCard movie={item} onPress={() => handleMoviePress(item)} />}
                         />
                     </Animated.View>
@@ -84,7 +115,8 @@ export default function HomeScreen() {
                             <TouchableOpacity><Text style={styles.seeAll}>See All</Text></TouchableOpacity>
                         </View>
                         <View style={{ paddingHorizontal: 20 }}>
-                            {theaters.map((theater) => (
+                            {filteredTheaters.length === 0 && <Text style={{ color: COLORS.grey }}>No theaters match your search.</Text>}
+                            {filteredTheaters.map((theater) => (
                                 <TheaterCard key={theater._id || theater.id} theater={theater} onPress={() => navigation.navigate('TheaterDetail', { theater })} />
                             ))}
                         </View>
@@ -103,6 +135,7 @@ const styles = StyleSheet.create({
         paddingHorizontal: 20,
         paddingTop: 40, // Top Safe Area
         marginBottom: 20,
+        zIndex: 100, // For Dropdown
     },
     greeting: {
         color: COLORS.grey,
@@ -117,6 +150,21 @@ const styles = StyleSheet.create({
         color: COLORS.white,
         fontSize: 20,
         fontWeight: 'bold',
+    },
+    locationDropdown: {
+        position: 'absolute',
+        top: 50,
+        left: 0,
+        backgroundColor: COLORS.card,
+        borderRadius: 10,
+        padding: 5,
+        zIndex: 1000,
+        minWidth: 150,
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.25,
+        shadowRadius: 3.84,
+        elevation: 5,
     },
     profileIcon: {
         width: 44,
@@ -134,8 +182,9 @@ const styles = StyleSheet.create({
         paddingHorizontal: 16,
     },
     searchText: {
-        color: COLORS.grey,
+        color: COLORS.white,
         fontSize: 16,
+        flex: 1,
     },
     sectionHeader: {
         flexDirection: 'row',
