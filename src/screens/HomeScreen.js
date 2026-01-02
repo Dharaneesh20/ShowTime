@@ -8,6 +8,7 @@ import { COLORS } from '../constants/theme';
 // import { MOVIES, THEATERS } from '../constants/data'; // Deprecated
 import { useStore } from '../store';
 import { useNavigation } from '@react-navigation/native';
+import { ShowTimeLogo } from '../components/ShowTimeLogo';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 
 const { width } = Dimensions.get('window');
@@ -46,11 +47,23 @@ export default function HomeScreen() {
 
     // Filter Logic
     const filteredMovies = movies.filter(m => m.title.toLowerCase().includes(searchQuery.toLowerCase()));
-    const filteredTheaters = theaters.filter(t => t.name.toLowerCase().includes(searchQuery.toLowerCase()));
+
+    // Updated Theater Filter Logic: Check Query AND Location
+    const filteredTheaters = theaters.filter(t => {
+        const matchesQuery = t.name.toLowerCase().includes(searchQuery.toLowerCase());
+        const matchesLocation = location === 'Bangalore' || t.location === location; // Default 'Bangalore' acts as "All" or similar if logic requires, but currently location state defaults to 'Bangalore'.
+        // Wait, if location is 'Bangalore' (default), we might want to show theaters IN Bangalore. 
+        // If we want a "All Locations" option, we should add it.
+        // For now, strict filtering based on selected location:
+        return matchesQuery && (location === t.location);
+    });
 
     const renderHeader = () => (
         <View style={styles.header}>
             <View>
+                <View style={{ marginBottom: 10 }}>
+                    <ShowTimeLogo fontSize={28} />
+                </View>
                 <Text style={styles.greeting}>Hello, {user?.email?.split('@')[0] || 'Guest'} 👋</Text>
                 <TouchableOpacity style={styles.locationBtn} onPress={() => setShowLocationModal(!showLocationModal)}>
                     <Text style={styles.locationText}>📍 {location} ▼</Text>

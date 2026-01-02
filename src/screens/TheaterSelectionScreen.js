@@ -7,6 +7,7 @@ import { COLORS } from '../constants/theme';
 import { useStore } from '../store';
 import { useNavigation } from '@react-navigation/native';
 import Animated, { FadeInUp } from 'react-native-reanimated';
+import { ShowTimeLogo } from '../components/ShowTimeLogo';
 
 const DATES = ['Today', 'Tomorrow', 'Fri, 5 Jan', 'Sat, 6 Jan'];
 const DEFAULT_TIMINGS = ['10:00 AM', '1:30 PM', '4:45 PM', '7:00 PM', '10:30 PM'];
@@ -27,9 +28,12 @@ export default function TheaterSelectionScreen({ route }) {
                 <TouchableOpacity onPress={() => navigation.goBack()} style={{ padding: 10 }}>
                     <Text style={{ color: 'white', fontSize: 24 }}>←</Text>
                 </TouchableOpacity>
-                <View>
-                    <Text style={styles.movieTitle}>{movie.title}</Text>
-                    <Text style={styles.subTitle}>Select Theater</Text>
+                <View style={{ flex: 1, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingRight: 20 }}>
+                    <View>
+                        <Text style={styles.movieTitle}>{movie.title}</Text>
+                        <Text style={styles.subTitle}>Select Theater</Text>
+                    </View>
+                    <ShowTimeLogo fontSize={20} />
                 </View>
             </View>
 

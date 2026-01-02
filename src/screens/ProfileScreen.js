@@ -7,6 +7,7 @@ import { useStore } from '../store';
 import { fetchMyBookings } from '../api';
 import { useNavigation } from '@react-navigation/native';
 import QRCode from 'react-native-qrcode-svg';
+import { ShowTimeLogo } from '../components/ShowTimeLogo';
 
 export default function ProfileScreen() {
     const { user, logout } = useStore();
@@ -55,6 +56,9 @@ export default function ProfileScreen() {
     return (
         <ScreenWrapper>
             <View style={styles.header}>
+                <View style={{ marginBottom: 20 }}>
+                    <ShowTimeLogo fontSize={32} />
+                </View>
                 <View style={styles.profileImage}>
                     <Text style={{ fontSize: 40 }}>👤</Text>
                 </View>
