@@ -9,7 +9,7 @@ import { useNavigation } from '@react-navigation/native';
 import QRCode from 'react-native-qrcode-svg';
 
 export default function ProfileScreen() {
-    const { user, setUser } = useStore();
+    const { user, logout } = useStore();
     const [bookings, setBookings] = useState([]);
     const [refreshing, setRefreshing] = useState(false);
     const navigation = useNavigation();
@@ -28,7 +28,7 @@ export default function ProfileScreen() {
     }, [user]);
 
     const handleLogout = () => {
-        setUser(null);
+        logout();
         navigation.reset({
             index: 0,
             routes: [{ name: 'Login' }],
