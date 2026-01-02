@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🎬 TicketApp
+# 🎬 ShowTime
 ### *Your Pocket Cinema - Where Glass Meets Movies* ✨
 
 <img src="https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React Native" />
