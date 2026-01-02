@@ -14,6 +14,7 @@ import TheaterSelectionScreen from '../screens/TheaterSelectionScreen';
 import SeatSelectionScreen from '../screens/SeatSelectionScreen';
 import PaymentScreen from '../screens/PaymentScreen';
 import TheaterDetailScreen from '../screens/TheaterDetailScreen';
+import ProfileScreen from '../screens/ProfileScreen';
 
 const Stack = createStackNavigator();
 
@@ -33,6 +34,7 @@ const AppStack = () => (
         <Stack.Screen name="TheaterDetail" component={TheaterDetailScreen} />
         <Stack.Screen name="SeatSelection" component={SeatSelectionScreen} />
         <Stack.Screen name="Payment" component={PaymentScreen} />
+        <Stack.Screen name="Profile" component={ProfileScreen} />
     </Stack.Navigator>
 );
 

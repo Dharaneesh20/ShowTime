@@ -20,6 +20,14 @@ export default function HomeScreen() {
     useEffect(() => {
         loadMovies();
         loadTheaters();
+
+        // Refresh every 15 seconds
+        const interval = setInterval(() => {
+            loadMovies();
+            loadTheaters();
+        }, 15000);
+
+        return () => clearInterval(interval);
     }, []);
 
     const handleMoviePress = (movie) => {
@@ -34,7 +42,7 @@ export default function HomeScreen() {
                     <Text style={styles.locationText}>📍 {location} ▼</Text>
                 </TouchableOpacity>
             </View>
-            <TouchableOpacity style={styles.profileBtn}>
+            <TouchableOpacity style={styles.profileBtn} onPress={() => navigation.navigate('Profile')}>
                 <GlassView style={styles.profileIcon} intensity={50}>
                     <Text style={{ fontSize: 20 }}>👤</Text>
                 </GlassView>
