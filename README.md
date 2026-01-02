@@ -102,9 +102,10 @@ app/
 
 ### Booking Workflow
 <div align="center">
-  <img src="https://i.ibb.co/LdXGKYbP/Screenshot-20260102-185525-Show-Time.png" alt="Dashboard" width="250"/>
+  <img src="https://i.ibb.co/pvdrJ1Zc/Screenshot-20260102-191040-Show-Time.png" alt="Dashboard" width="250"/>
   <img src="https://i.ibb.co/PZWsTgN7/Screenshot-20260102-185552-Show-Time.png" alt="Movie Selection" width="250"/>
   <img src="https://i.ibb.co/XrDxqqjH/Screenshot-20260102-185600-Show-Time.png" alt="Theatre Selection" width="250"/>
+  
 </div>
 
 ### Seat Selection & Payment
